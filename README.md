@@ -61,7 +61,7 @@ Karena proyek ini menggunakan **Tailwind CSS via CDN** dan **Vanilla JS**, Anda 
     git clone https://github.com/username-anda/muslim-kita.git
     ```
 2.  Buka folder proyek di **Visual Studio Code**.
-3.  Install ekstensi **Live Server** (oleh Ritwick Dey).
+3.  Install ekstensi **Live Server** (oleh Ritwick Dey).      
 4.  Klik kanan pada `index.html` lalu pilih **"Open with Live Server"**.
 5.  Aplikasi akan terbuka di browser otomatis.
 
@@ -87,4 +87,4 @@ Jika Anda ingin berkontribusi:
 
 ---
 
-Dibuat dengan ❤️ untuk kemudahan ibadah.
+Dibuat dengan Kyyus untuk kemudahan ibadah.
