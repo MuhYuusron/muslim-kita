@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>MuslimKita - Pro</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#7C3AED',     /* Royal Purple (Terang, Mewah & Jelas di Dark Mode) */
+                        secondary: '#D4AF37',   /* Metallic Gold (Mewah) */
+                        surface: '#FFFFFF',
+                        background: '#FAF9F6',  /* Warm Off-White (Lembut & Elegan) */
+                        dark: '#0D1117',        /* GitHub Dark Background */
+                        darkSurface: '#161B22', /* GitHub Dark Surface */
+                    },
+                    fontFamily: {
+                        sans: ['"Outfit"', 'sans-serif'],
+                        serif: ['"Playfair Display"', 'serif'],
+                        arab: ['"Amiri"', 'serif'],
+                    },
+                    boxShadow: {
+                        'soft': '0 10px 40px -10px rgba(0,0,0,0.08)',
+                        'glow': '0 0 15px rgba(212, 175, 55, 0.3)',
+                        'glow-strong': '0 0 30px rgba(212, 175, 55, 0.5)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-background dark:bg-dark text-slate-800 dark:text-slate-300 antialiased selection:bg-primary selection:text-white pb-32 relative">
+
+    <!-- Global Background Pattern (Muncul di semua halaman) -->
+    <div class="fixed inset-0 z-[-1] opacity-[0.03] bg-islamic-pattern pointer-events-none"></div>
+    
+    <!-- Ambient Light Blobs -->
+    <div class="fixed top-[-10%] left-[-10%] w-96 h-96 bg-primary/20 rounded-full blur-[100px] pointer-events-none animate-float-3d"></div>
+    <div class="fixed bottom-[-10%] right-[-10%] w-96 h-96 bg-secondary/10 rounded-full blur-[100px] pointer-events-none animate-float-3d" style="animation-delay: -2s;"></div>
+
+    <!-- Loading Screen -->
+    <div id="loading-screen" class="fixed inset-0 z-[100] bg-background dark:bg-dark flex flex-col items-center justify-center transition-all duration-700 overflow-hidden">
+        
+        <!-- Background Elements (Subtle Glow) -->
+        <div class="absolute inset-0 overflow-hidden pointer-events-none">
+            <div class="absolute top-[-10%] left-[-10%] w-[500px] h-[500px] bg-primary/10 rounded-full blur-[120px]"></div>
+            <div class="absolute bottom-[-10%] right-[-10%] w-[500px] h-[500px] bg-secondary/10 rounded-full blur-[120px]"></div>
+        </div>
+
+        <!-- Main Loader Content -->
+        <div class="relative z-10 flex flex-col items-center">
+            
+            <!-- Logo Container with Ripple -->
+            <div class="relative mb-12">
+                <!-- Ripple Effects -->
+                <div class="absolute inset-0 bg-primary/20 rounded-3xl rotate-45 animate-ripple-slow"></div>
+                <div class="absolute inset-0 bg-primary/20 rounded-3xl rotate-45 animate-ripple-slow" style="animation-delay: 1s;"></div>
+                
+                <!-- Main Icon Box -->
+                <div class="relative w-24 h-24 bg-gradient-to-br from-primary to-[#6D28D9] rounded-3xl rotate-45 flex items-center justify-center shadow-2xl shadow-primary/30 border border-white/20 z-20">
+                    <i class="fas fa-kaaba text-4xl text-white -rotate-45 drop-shadow-md"></i>
+                </div>
+            </div>
+
+            <!-- Text & Progress -->
+            <div class="text-center space-y-6">
+                <h2 class="text-3xl font-bold tracking-tight text-slate-800 dark:text-white flex items-center gap-2">
+                    Muslim<span class="text-primary">Kita</span>
+                </h2>
+                
+                <!-- Custom Loading Bar -->
+                <div class="w-48 h-1 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden relative mx-auto">
+                    <div class="absolute inset-y-0 left-0 bg-gradient-to-r from-primary to-secondary w-1/2 animate-slide-indeterminate rounded-full"></div>
+                </div>
+                
+                <p class="text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-[0.2em]">Memuat Aplikasi</p>
+            </div>
+        </div>
+    </div>
+
+    <header class="fixed top-0 w-full z-40 transition-all duration-300 glass-effect border-b border-white/20 dark:border-white/5">
+        <div class="container mx-auto max-w-5xl px-6 py-4 flex justify-between items-center">
+            <div>
+                <h1 class="text-xl font-bold text-primary dark:text-white tracking-tight flex items-center gap-2"><i class="fas fa-kaaba text-secondary"></i> MuslimKita</h1>
+                <p id="app-subtitle" class="text-xs text-slate-500 dark:text-slate-400 font-medium">Asisten Ibadah Harian</p>
+            </div>
+            <button id="theme-toggle" onclick="toggleTheme()" class="w-10 h-10 rounded-full bg-white/50 dark:bg-white/5 flex items-center justify-center text-primary dark:text-secondary shadow-sm border border-white/20 hover:scale-110 transition-transform active:scale-95">
+                <i id="theme-icon" class="fas fa-sun text-sm"></i>
+            </button>
+        </div>
+    </header>
+
+    <div class="h-24"></div>
+
+    <main id="main-content" class="container mx-auto px-5 max-w-5xl min-h-screen">
+        </main>
+
+    <!-- Persistent 3D Floating Icon (Selalu Muncul) -->
+    <div class="fixed bottom-28 right-6 z-30 pointer-events-none opacity-90">
+        <div class="perspective-1000">
+            <div class="w-14 h-14 bg-gradient-to-br from-primary to-[#4C1D95] rounded-2xl shadow-glow-strong flex items-center justify-center text-secondary text-2xl animate-spin-slow-3d border border-white/20 backdrop-blur-md">
+                <i class="fas fa-star-and-crescent"></i>
+            </div>
+        </div>
+    </div>
+
+    <nav class="fixed bottom-6 left-0 right-0 z-50 flex justify-center px-4">
+        <div class="glass-effect-strong shadow-2xl rounded-3xl px-6 py-4 flex items-center justify-between gap-2 w-full max-w-md">
+            
+            <button onclick="router('sholat')" class="nav-item group active" id="nav-sholat">
+                <div class="icon-box">
+                    <i class="fas fa-mosque"></i>
+                </div>
+                <span class="label">Sholat</span>
+            </button>
+
+            <button onclick="router('quran')" class="nav-item group" id="nav-quran">
+                <div class="icon-box">
+                    <i class="fas fa-book-quran"></i>
+                </div>
+                <span class="label">Quran</span>
+            </button>
+
+            <button onclick="router('zakat')" class="nav-item group" id="nav-zakat">
+                <div class="icon-box">
+                    <i class="fas fa-calculator"></i>
+                </div>
+                <span class="label">Zakat</span>
+            </button>
+
+            <button onclick="router('kiblat')" class="nav-item group" id="nav-kiblat">
+                <div class="icon-box">
+                    <i class="fas fa-compass"></i>
+                </div>
+                <span class="label">Kiblat</span>
+            </button>
+
+            <button onclick="router('hijri')" class="nav-item group" id="nav-hijri">
+                <div class="icon-box">
+                    <i class="fas fa-calendar-alt"></i>
+                </div>
+                <span class="label">Hijriah</span>
+            </button>
+            
+        </div>
+    </nav>
+
+    <!-- Custom Cursor Follower -->
+    <div id="cursor-dot" class="fixed top-0 left-0 w-2 h-2 bg-primary dark:bg-secondary rounded-full pointer-events-none z-[9999] -translate-x-1/2 -translate-y-1/2 hidden md:block transition-transform duration-75 will-change-transform"></div>
+    <div id="cursor-outline" class="fixed top-0 left-0 w-8 h-8 border border-primary/50 dark:border-secondary/50 rounded-full pointer-events-none z-[9999] -translate-x-1/2 -translate-y-1/2 hidden md:block transition-all duration-300 ease-out will-change-transform"></div>
+
+    <script src="js/sholat.js"></script>
+    <script src="js/zakat.js"></script>
+    <script src="js/quran.js"></script>
+    <script src="js/kiblat.js"></script>
+    <script src="js/hijri.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
